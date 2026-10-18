@@ -358,10 +358,10 @@ if __name__ == '__main__':
                    nome_task='4 classi emotive (Russell)', epochs=EPOCHS)
 
     # ===========================================================================
-    # 6. RIEPILOGO DA TESI
+    # 6. RIEPILOGO 
     # ===========================================================================
     print(f"\n{'='*58}")
-    print("  RIEPILOGO — da inserire nella tesi")
+    print("  RIEPILOGO ")
     print(f"{'='*58}")
     print(f"  Modello  : CNN (2x Conv1d) + LSTM (2 layer)")
     print(f"  Dataset  : DREAMER — 23 sogg., 14 canali, 18 video")

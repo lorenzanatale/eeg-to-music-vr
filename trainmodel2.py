@@ -1,39 +1,4 @@
-"""
-trainmodel.py — Riconoscimento emozioni da EEG con CNN+LSTM
-============================================================
-Corregge tutti i problemi della versione precedente:
 
-  PROBLEMA 1 → Data leakage
-    Prima : train_test_split sui segmenti mescolava finestre dello
-            stesso soggetto in train e test.
-    Ora   : LOSO (Leave-One-Subject-Out) — ogni fold usa un soggetto
-            intero come test, gli altri 22 come train.
-
-  PROBLEMA 2 → Normalizzazione globale
-    Prima : StandardScaler su tutto il dataset, incluso il test.
-    Ora   : lo scaler viene fittato SOLO sui dati di training di ogni
-            fold, poi applicato al test senza contaminazione.
-
-  PROBLEMA 3 → Sbilanciamento classi ignorato
-    Prima : CrossEntropyLoss senza pesi → il modello tendeva verso
-            la classe maggioritaria.
-    Ora   : compute_class_weight calcola pesi inversamente proporzionali
-            alla frequenza di ogni classe.
-
-  PROBLEMA 4 → CNN pura, nessuna dipendenza temporale
-    Prima : tre layer Conv1d + FC — cattura pattern locali ma perde
-            la struttura sequenziale del segnale EEG.
-    Ora   : CNN (feature spaziali) + LSTM (dipendenze temporali).
-
-  PROBLEMA 5 → Solo valenza, solo 2 classi
-    Prima : un unico classificatore binario sulla valenza.
-    Ora   : tre task — valenza binaria, arousal binario, e le 4 classi
-            emotive del modello di Russell (valenza x arousal).
-
-  BUG TECNICO → compute_class_weight
-    Prima : classes=[0,1] lista Python → errore sklearn.
-    Ora   : classes=np.arange(n_classi) array NumPy.
-"""
 
 import numpy as np
 import torch
@@ -197,7 +162,6 @@ def train_fold(X_tr, y_tr, X_te, y_te, n_classi, device, epochs=30):
     # Pesi di classe: compensano lo sbilanciamento tra classi.
     # Se la classe 0 ha il doppio dei campioni della classe 1,
     # ogni errore sulla classe 1 pesera' il doppio nel gradiente.
-    # NOTA: classes deve essere np.ndarray, non lista Python (bug fix).
     classi = np.arange(n_classi)
     pesi   = compute_class_weight('balanced', classes=classi, y=y_tr)
     pesi_t = torch.tensor(pesi, dtype=torch.float32).to(device)

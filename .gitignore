@@ -1,0 +1,17 @@
+
+# Ambiente virtuale e configurazione locale
+.venv/
+.idea/
+__pycache__/
+*.pyc
+
+# Modelli e registrazioni EEG locali
+modelli_eeg/
+demo_emozioni/
+
+# Risultati locali
+risultati_test_emozioni.csv
+
+# Tracce musicali generate
+audio_generato/
+*.wav
